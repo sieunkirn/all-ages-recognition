@@ -217,10 +217,10 @@
 
 .welcome-screen__gauge {
   position: absolute;
-  top: 75.5%;
-  left: 4.55%;
-  width: 90.9%;
-  height: 8.2%;
+  top: 78%;
+  left: 7.5%;
+  width: 85%;
+  height: 4.8%;
   overflow: hidden;
   border-radius: 999px;
   pointer-events: none;
@@ -298,10 +298,10 @@
   }
 
   .welcome-screen__gauge {
-    top: 75.5%;
-    left: 1%;
-    width: 98%;
-    height: 8.2%;
+    top: 78%;
+    left: 4%;
+    width: 92%;
+    height: 4.8%;
   }
 
   .welcome-screen__loading-label {
