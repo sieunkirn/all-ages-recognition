@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Baby, BriefcaseBusiness, ChevronRight, Footprints, RotateCcw, Save, Upload, UserRound } from 'lucide-react'
+import { Baby, BriefcaseBusiness, ChevronRight, Footprints, Mars, Pencil, RotateCcw, Save, UserRound, Venus } from 'lucide-react'
 import { toPng } from 'html-to-image'
 import './RecognitionFlow.css'
 
@@ -36,6 +36,7 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
   const [scanning, setScanning] = useState(false)
   const [profile, setProfile] = useState<ProfileInfo>({ name: '', age: '', gender: '', nationality: '', occupation: '' })
   const inputRef = useRef<HTMLInputElement>(null)
+  const nameInputRef = useRef<HTMLInputElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
   const scanTimer = useRef<number | null>(null)
   const [saving, setSaving] = useState(false)
@@ -124,7 +125,6 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
               )}
               <span className="recognition-photo__focus" aria-hidden="true" />
               {scanning && <span className="recognition-photo__scanline" aria-hidden="true" />}
-              <span className="recognition-photo__hint"><Upload size={14} /> 사진 선택</span>
             </button>
             <input
               ref={inputRef}
@@ -157,7 +157,6 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
               <div className="recognition-profile">
                 <div className="recognition-profile__heading">
                   <strong>인물 프로필</strong>
-                  <span>수정 가능</span>
                 </div>
                 <div className="recognition-profile__fields">
                   {([
@@ -166,10 +165,31 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
                     ['gender', '성별'],
                     ['nationality', '국적'],
                     ['occupation', '직업'],
-                  ] as const).map(([field, label]) => (
+                  ] as const).map(([field, label]) => field === 'gender' ? (
+                    <div className="recognition-profile__field" key={field} role="group" aria-label="성별 선택">
+                      <span>{label}</span>
+                      <div className="recognition-profile__gender-options">
+                        <button
+                          className={profile.gender === '남성' ? 'is-selected' : ''}
+                          type="button"
+                          aria-pressed={profile.gender === '남성'}
+                          disabled={!photo || scanning}
+                          onClick={() => updateProfile('gender', '남성')}
+                        ><Mars aria-hidden="true" /><span>남성</span></button>
+                        <button
+                          className={profile.gender === '여성' ? 'is-selected' : ''}
+                          type="button"
+                          aria-pressed={profile.gender === '여성'}
+                          disabled={!photo || scanning}
+                          onClick={() => updateProfile('gender', '여성')}
+                        ><Venus aria-hidden="true" /><span>여성</span></button>
+                      </div>
+                    </div>
+                  ) : (
                     <label className="recognition-profile__field" key={field}>
                       <span>{label}</span>
                       <input
+                        ref={field === 'name' ? nameInputRef : undefined}
                         type={field === 'age' ? 'number' : 'text'}
                         value={profile[field]}
                         min={field === 'age' ? 1 : undefined}
@@ -180,6 +200,16 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
                         aria-label={label}
                       />
                       {field === 'age' && <small>세</small>}
+                      {field === 'name' && (
+                        <button
+                          className="recognition-profile__edit-name"
+                          type="button"
+                          aria-label="이름 수정"
+                          disabled={!photo || scanning}
+                          onMouseDown={(event) => event.preventDefault()}
+                          onClick={() => nameInputRef.current?.focus()}
+                        ><Pencil aria-hidden="true" /></button>
+                      )}
                     </label>
                   ))}
                 </div>
@@ -200,7 +230,7 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
       {screen === 'complete' && (
         <section className="recognition-scene recognition-scene--complete" aria-label="인식 완료 안내">
           <div className="recognition-artboard">
-            <img className="recognition-bg" src="/images/recognition-screen-background.webp" alt="" draggable={false} />
+            <img className="recognition-bg" src="/images/neon-puzzle-hud-background.png" alt="" draggable={false} />
             <div className="complete-window" aria-hidden="true">
               <img src="/images/recognition-complete-window.webp" alt="" draggable={false} />
             </div>

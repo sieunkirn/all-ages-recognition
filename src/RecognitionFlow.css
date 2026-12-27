@@ -138,28 +138,6 @@
   opacity: 1;
 }
 
-.recognition-photo__hint {
-  position: absolute;
-  right: 20%;
-  bottom: 13%;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 10px;
-  border: 1px solid rgb(108 228 242 / 58%);
-  background: rgb(4 20 31 / 84%);
-  color: #d3fbff;
-  font: 10px 'DM Mono', Consolas, monospace;
-  letter-spacing: .08em;
-  opacity: 0;
-  transform: translateY(5px);
-  transition: opacity 200ms ease, transform 240ms ease;
-  pointer-events: none;
-}
-
-.recognition-photo:hover .recognition-photo__hint,
-.recognition-photo:focus-visible .recognition-photo__hint,
-.recognition-photo.has-photo .recognition-photo__hint { opacity: 1; transform: translateY(0); }
 .recognition-photo__scanline { position:absolute; z-index:2; top:-12%; left:18%; width:64%; height:2px; background:#c9ffff; box-shadow:0 0 12px 3px rgb(73 247 255 / 62%); animation: face-scan 950ms ease-in-out infinite alternate; pointer-events:none; }
 .recognition-file-input { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; clip-path:inset(50%); }
 
@@ -250,7 +228,6 @@
   text-shadow:0 1px 7px #06101a;
 }
 .recognition-profile__heading strong { font-size:clamp(12px,1.2vw,17px); font-weight:500; }
-.recognition-profile__heading span { color:#75b5c4; font:clamp(7px,.65vw,9px) 'DM Mono',Consolas,monospace; letter-spacing:.08em; }
 .recognition-profile__fields {
   position:absolute;
   top:23%;
@@ -289,6 +266,42 @@
 .recognition-profile__field input::placeholder { color:rgb(151 191 203 / 58%); font-size:.82em; }
 .recognition-profile__field input::-webkit-inner-spin-button { opacity:.45; }
 .recognition-profile__field small { padding-right:4px; color:#8dbbc6; font-size:clamp(8px,.72vw,10px); }
+.recognition-profile__edit-name {
+  width:clamp(20px,2vw,27px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid rgb(127 224 237 / 68%);
+  border-radius:50%;
+  background:rgb(7 43 61 / 84%);
+  color:#a9f8ff;
+  cursor:pointer;
+}
+.recognition-profile__edit-name svg { width:52%; height:52%; stroke-width:1.8; }
+.recognition-profile__edit-name:hover:not(:disabled) { background:#17627a; box-shadow:0 0 8px rgb(71 234 247 / 32%); }
+.recognition-profile__edit-name:disabled { opacity:.48; cursor:not-allowed; }
+.recognition-profile__gender-options { grid-column:2 / 4; min-width:0; display:flex; align-items:center; gap:7px; }
+.recognition-profile__gender-options button {
+  min-width:clamp(64px,7vw,92px);
+  height:70%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:0 8px;
+  border:1px solid rgb(115 191 207 / 38%);
+  border-radius:4px;
+  background:rgb(7 35 51 / 48%);
+  color:#90b9c5;
+  font-family:Galmuri14,Galmuri11,sans-serif;
+  font-size:clamp(8px,.75vw,10px);
+  cursor:pointer;
+  transition:background 160ms ease,border-color 160ms ease,color 160ms ease,box-shadow 160ms ease;
+}
+.recognition-profile__gender-options button svg { width:clamp(11px,1vw,14px); height:clamp(11px,1vw,14px); stroke-width:1.7; }
+.recognition-profile__gender-options button.is-selected { border-color:#76f2f7; background:rgb(29 118 139 / 58%); color:#e0ffff; box-shadow:0 0 8px rgb(62 232 242 / 16%); }
+.recognition-profile__gender-options button:disabled { opacity:.62; cursor:not-allowed; }
 .recognition-profile__submit {
   position:absolute;
   right:4.3%;
@@ -337,6 +350,9 @@
   border:1px solid rgb(109 228 243 / 50%);
   box-shadow:0 0 28px rgb(37 213 241 / 13%);
   pointer-events:none;
+  opacity:0;
+  transform:translateY(12px) scale(.94);
+  animation:complete-popup-in 620ms cubic-bezier(.16,1,.3,1) 40ms both;
 }
 .complete-window img { position:absolute; top:-83.36%; left:-14.52%; width:128.64%; height:271.65%; max-width:none; object-fit:fill; }
 .complete-banner {
@@ -345,7 +361,7 @@
   top:10.12%; left:4.84%; width:85.42%; height:69.88%;
   display:block; overflow:hidden; padding:0; border:0; background:transparent;
   cursor:pointer;
-  animation:banner-arrive 850ms 100ms cubic-bezier(.22,.61,.36,1) both;
+  animation:complete-popup-in 650ms 90ms cubic-bezier(.16,1,.3,1) both;
 }
 .complete-banner img { position:absolute; top:-9.63%; left:0; width:100%; height:122.32%; max-width:none; object-fit:fill; pointer-events:none; }
 .complete-banner:focus-visible { outline:2px solid #b8fbff; outline-offset:-8px; }
@@ -453,7 +469,7 @@
 @keyframes results-radar-rotate { from { transform:translate(-50%,-50%) rotate(0deg); } to { transform:translate(-50%,-50%) rotate(360deg); } }
 @keyframes recognition-wait-dot { 0%,100% { opacity:.12; } 36%,70% { opacity:1; } }
 @keyframes scene-reveal { from { opacity:0; filter:brightness(.72); } to { opacity:1; filter:brightness(1); } }
-@keyframes banner-arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes complete-popup-in { from { opacity:0; transform:translateY(12px) scale(.94); } 72% { opacity:1; transform:translateY(-2px) scale(1.012); } to { opacity:1; transform:translateY(0) scale(1); } }
 @keyframes result-window-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 @keyframes face-scan { from { top:10%; } to { top:80%; } }
 @keyframes skull-scan-reveal {
@@ -476,17 +492,19 @@
   .recognition-photo { top:20%; left:22%; width:56%; height:42%; }
   .recognition-photo__skull { top:0; left:0; width:100%; height:100%; object-fit:contain; }
   .recognition-photo__uploaded { top:7%; left:19%; width:62%; height:86%; }
-  .recognition-photo__hint { right:8%; bottom:8%; }
   .recognition-subject { top:6%; left:5%; width:90%; height:13%; }
   .recognition-subject > img { top:-3%; height:125%; }
   .recognition-subject__status { top:27%; font-size:12px; }
   .recognition-panel { top:62%; left:5%; width:90%; height:31%; }
   .recognition-panel > img { height:125%; }
   .recognition-profile__heading strong { font-size:14px; }
-  .recognition-profile__heading span { font-size:8px; }
   .recognition-profile__field { grid-template-columns:18% minmax(0,1fr) auto; }
   .recognition-profile__field>span { font-size:10px; }
   .recognition-profile__field input { font-size:12px; }
+  .recognition-profile__edit-name { width:23px; }
+  .recognition-profile__gender-options { gap:4px; }
+  .recognition-profile__gender-options button { min-width:58px; gap:3px; padding:0 5px; font-size:8px; }
+  .recognition-profile__gender-options button svg { width:11px; height:11px; }
   .recognition-profile__submit { width:29%; height:9%; font-size:9px; }
   .complete-window { top:31%; left:4%; width:92%; height:25%; }
   .complete-banner { top:27%; left:0%; width:100%; height:48%; }
@@ -518,10 +536,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .recognition-flow,.recognition-scene,.complete-banner { animation-duration:1ms!important; animation-delay:0ms!important; }
+  .recognition-flow,.recognition-scene,.complete-window,.complete-banner { animation-duration:1ms!important; animation-delay:0ms!important; }
   .results-radar-sweep { animation:none; }
   .recognition-subject__dots i { opacity:.72; animation:none; }
-  .recognition-photo__focus,.recognition-photo__hint { transition-duration:1ms; }
+  .recognition-photo__focus { transition-duration:1ms; }
   .recognition-photo__reveal,.recognition-photo__reveal::after { animation-duration:1ms; animation-delay:0ms; }
   .recognition-photo__scanline { animation-duration:1ms; }
 }
