@@ -219,7 +219,7 @@
   position: absolute;
   top: 78%;
   left: 3%;
-  width: 93%;
+  width: 93.25%;
   height: 6.4%;
   box-sizing: border-box;
   padding-inline: 2px;
@@ -307,7 +307,7 @@
   .welcome-screen__gauge {
     top: 78%;
     left: 3%;
-    width: 94%;
+    width: 93.25%;
     height: 6.4%;
   }
 

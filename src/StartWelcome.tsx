@@ -73,7 +73,7 @@ export default function StartWelcome({ onStart, visible = true }: StartWelcomePr
       <div className="welcome-screen__artboard">
         <img
           className="welcome-screen__background"
-          src="/images/figma-holographic-background-clean.png"
+          src="/images/neon-hud-start-background.png"
           alt=""
           draggable={false}
         />
