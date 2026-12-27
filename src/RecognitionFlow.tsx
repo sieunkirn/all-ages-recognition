@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { RotateCcw, Upload } from 'lucide-react'
+import { RotateCcw, Save, Upload } from 'lucide-react'
+import { toPng } from 'html-to-image'
 import './RecognitionFlow.css'
 
 type Screen = 'recognition' | 'complete' | 'results'
@@ -10,7 +11,9 @@ export default function RecognitionFlow() {
   const [preview, setPreview] = useState<string | null>(null)
   const [scanning, setScanning] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
+  const resultsRef = useRef<HTMLDivElement>(null)
   const scanTimer = useRef<number | null>(null)
+  const [saving, setSaving] = useState(false)
 
   useEffect(() => () => {
     if (preview) URL.revokeObjectURL(preview)
@@ -34,6 +37,20 @@ export default function RecognitionFlow() {
       setScreen('complete')
       scanTimer.current = null
     }, 6000)
+  }
+
+  const saveResult = async () => {
+    if (!resultsRef.current || saving) return
+    setSaving(true)
+    try {
+      const image = await toPng(resultsRef.current, { pixelRatio: 2, cacheBust: true })
+      const link = document.createElement('a')
+      link.download = 'all-ages-recognition-result.png'
+      link.href = image
+      link.click()
+    } finally {
+      setSaving(false)
+    }
   }
 
   return (
@@ -109,9 +126,9 @@ export default function RecognitionFlow() {
 
       {screen === 'results' && (
         <section className="recognition-scene recognition-scene--results" aria-label="결과 화면">
-          <div className="recognition-artboard results-artboard">
+          <div className="recognition-artboard results-artboard" ref={resultsRef}>
             <img className="recognition-bg" src="/images/recognition-results-background.webp" alt="" draggable={false} />
-            <div className="results-header-frame" aria-hidden="true" />
+            <div className="results-header-frame"><strong>생장인식 완료</strong><i /><span>All-Ages Recognition Complete</span></div>
             <div className="results-subject-frame">
               {preview && <img src={preview} alt="업로드한 사진" />}
               <i className="results-corner results-corner--tl" />
@@ -123,7 +140,10 @@ export default function RecognitionFlow() {
               <div className="results-stage-frames"><i /><i /><i /><i /></div>
               <div className="results-timeline"><i /><i /><i /><i /></div>
             </div>
-            <button className="results-rescan-frame" type="button" aria-label="다시 인식" onClick={() => setScreen('recognition')}><RotateCcw size={17} /></button>
+            <div className="results-actions">
+              <button className="results-action results-action--rescan" type="button" onClick={() => setScreen('recognition')}><RotateCcw size={16} /> 다시 분석하기</button>
+              <button className="results-action results-action--save" type="button" onClick={saveResult} disabled={saving}><Save size={16} /> {saving ? '저장 중…' : '결과 저장'}</button>
+            </div>
           </div>
         </section>
       )}

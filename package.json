@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "galmuri": "^2.40.3",
+    "html-to-image": "^2.3.35",
     "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest"
