@@ -286,23 +286,22 @@
 .recognition-profile__edit-name:disabled { opacity:.48; cursor:not-allowed; }
 .recognition-profile__gender-options { height:70%; min-width:0; display:flex; align-items:center; gap:7px; }
 .recognition-profile__gender-options button {
-  min-width:clamp(90px,10vw,132px);
+  min-width:clamp(42px,4vw,54px);
   height:100%;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:5px;
   padding:0 8px;
   border:1px solid rgb(115 191 207 / 38%);
   border-radius:4px;
   background:rgb(7 35 51 / 48%);
   color:#90b9c5;
   font-family:Galmuri14,Galmuri11,sans-serif;
-  font-size:clamp(8px,.75vw,10px);
+  font-size:clamp(14px,1.25vw,17px);
+  font-weight:500;
   cursor:pointer;
   transition:background 160ms ease,border-color 160ms ease,color 160ms ease,box-shadow 160ms ease;
 }
-.recognition-profile__gender-options button svg { width:clamp(11px,1vw,14px); height:clamp(11px,1vw,14px); stroke-width:1.7; }
 .recognition-profile__gender-options button.is-selected { border-color:#76f2f7; background:rgb(29 118 139 / 58%); color:#e0ffff; box-shadow:0 0 8px rgb(62 232 242 / 16%); }
 .recognition-profile__gender-options button:disabled { opacity:.62; cursor:not-allowed; }
 .recognition-profile__submit {
@@ -510,8 +509,7 @@
   .recognition-profile__field--occupation input { width:40%; }
   .recognition-profile__edit-name { width:25px; }
   .recognition-profile__gender-options { gap:4px; }
-  .recognition-profile__gender-options button { min-width:58px; gap:3px; padding:0 5px; font-size:8px; }
-  .recognition-profile__gender-options button svg { width:11px; height:11px; }
+  .recognition-profile__gender-options button { min-width:38px; padding:0 5px; font-size:14px; }
   .recognition-profile__submit { width:29%; height:9%; font-size:9px; }
   .complete-window { top:31%; left:4%; width:92%; height:25%; }
   .complete-banner { top:27%; left:0%; width:100%; height:48%; }

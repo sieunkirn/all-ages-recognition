@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Baby, BriefcaseBusiness, ChevronRight, Footprints, Mars, Pencil, RotateCcw, Save, UserRound, Venus } from 'lucide-react'
+import { Baby, BriefcaseBusiness, ChevronRight, Footprints, Pencil, RotateCcw, Save, UserRound } from 'lucide-react'
 import { toPng } from 'html-to-image'
 import './RecognitionFlow.css'
 
@@ -172,17 +172,19 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
                         <button
                           className={profile.gender === '남성' ? 'is-selected' : ''}
                           type="button"
+                          aria-label="남성"
                           aria-pressed={profile.gender === '남성'}
                           disabled={!photo || scanning}
                           onClick={() => updateProfile('gender', '남성')}
-                        ><Mars aria-hidden="true" /><span>남성</span></button>
+                        >男</button>
                         <button
                           className={profile.gender === '여성' ? 'is-selected' : ''}
                           type="button"
+                          aria-label="여성"
                           aria-pressed={profile.gender === '여성'}
                           disabled={!photo || scanning}
                           onClick={() => updateProfile('gender', '여성')}
-                        ><Venus aria-hidden="true" /><span>여성</span></button>
+                        >女</button>
                       </div>
                     </div>
                   ) : (
