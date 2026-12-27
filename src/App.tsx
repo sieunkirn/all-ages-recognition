@@ -15,7 +15,7 @@ function App() {
     return () => window.clearTimeout(id)
   }, [introPhase])
 
-  if (!showWelcome) return <RecognitionFlow />
+  if (!showWelcome) return <RecognitionFlow onRestart={() => { setIntroPhase('intro'); setShowWelcome(true) }} />
 
   return <>
     <StartWelcome visible={introPhase !== 'intro'} onStart={enterRecognition} />

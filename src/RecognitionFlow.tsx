@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { Accessibility, Baby, BriefcaseBusiness, ChevronRight, RotateCcw, Save, Upload, UserRound } from 'lucide-react'
+import { Baby, BriefcaseBusiness, ChevronRight, Footprints, RotateCcw, Save, Upload, UserRound } from 'lucide-react'
 import { toPng } from 'html-to-image'
 import './RecognitionFlow.css'
 
 type Screen = 'recognition' | 'complete' | 'results'
 const lifeStages = [
-  { label: '유아기', age: '05', icon: Baby },
-  { label: '청년기', age: '20', icon: UserRound },
-  { label: '중년기', age: '40', icon: BriefcaseBusiness },
-  { label: '노년기', age: '70', icon: Accessibility },
+  { label: '유아기', icon: Baby },
+  { label: '청년기', icon: UserRound },
+  { label: '중년기', icon: BriefcaseBusiness },
+  { label: '노년기', icon: Footprints },
 ]
 
-export default function RecognitionFlow() {
+export default function RecognitionFlow({ onRestart }: { onRestart: () => void }) {
   const [screen, setScreen] = useState<Screen>('recognition')
   const [photo, setPhoto] = useState<File | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
@@ -23,6 +23,7 @@ export default function RecognitionFlow() {
   const [subjectWidth, setSubjectWidth] = useState(25)
   const [selectedStage, setSelectedStage] = useState(1)
   const [sliderValue, setSliderValue] = useState(1)
+  const [isDraggingStage, setIsDraggingStage] = useState(false)
 
   useEffect(() => () => {
     if (preview) URL.revokeObjectURL(preview)
@@ -151,28 +152,28 @@ export default function RecognitionFlow() {
             </div>
             <div className="results-progression-frame">
               <div className="results-stage-frames" aria-label="생장 단계 선택">
-                {lifeStages.map(({ label, age, icon: StageIcon }, index) => (
+                {lifeStages.map(({ label, icon: StageIcon }, index) => (
                   <button
                     className={`results-stage-card${selectedStage === index ? ' is-selected' : ''}`}
                     key={label}
                     type="button"
                     aria-label={`${label} 선택`}
                     aria-pressed={selectedStage === index}
-                    onClick={() => { setSelectedStage(index); setSliderValue(index) }}
+                    onClick={() => { setSelectedStage(index); setSliderValue(index); setIsDraggingStage(false) }}
                   >
                     <StageIcon aria-hidden="true" />
                     <span>{label}</span>
-                    <small>{age}세</small>
                   </button>
                 ))}
                 <span className="results-arrow results-arrow--one"><ChevronRight /></span>
                 <span className="results-arrow results-arrow--two"><ChevronRight /></span>
                 <span className="results-arrow results-arrow--three"><ChevronRight /></span>
               </div>
-              <div className="results-timeline" style={{ '--stage-progress': `${(sliderValue / (lifeStages.length - 1)) * 100}%` } as React.CSSProperties}>
+              <div className="results-timeline" data-dragging={isDraggingStage} style={{ '--stage-progress': `${(sliderValue / (lifeStages.length - 1)) * 100}%` } as React.CSSProperties}>
                 <div className="results-timeline-stops" aria-hidden="true">
                   {lifeStages.map(({ label }, index) => <span className={`${index <= selectedStage ? 'is-reached' : ''}${selectedStage === index ? ' is-current' : ''}`} key={label} />)}
                 </div>
+                <div className="results-slider-visual" aria-hidden="true" />
                 <input
                   type="range"
                   min="0"
@@ -181,6 +182,19 @@ export default function RecognitionFlow() {
                   value={sliderValue}
                   aria-label="생애 단계 슬라이더"
                   aria-valuetext={lifeStages[selectedStage].label}
+                  onPointerDown={() => setIsDraggingStage(true)}
+                  onPointerUp={(event) => {
+                    const nearest = Math.round(Number(event.currentTarget.value))
+                    setSliderValue(nearest)
+                    setSelectedStage(nearest)
+                    setIsDraggingStage(false)
+                  }}
+                  onPointerCancel={(event) => {
+                    const nearest = Math.round(Number(event.currentTarget.value))
+                    setSliderValue(nearest)
+                    setSelectedStage(nearest)
+                    setIsDraggingStage(false)
+                  }}
                   onChange={(event) => {
                     const value = Number(event.currentTarget.value)
                     setSliderValue(value)
@@ -229,7 +243,7 @@ export default function RecognitionFlow() {
               }}
             ><span aria-hidden="true" /></div>
             <div className="results-actions">
-              <button className="results-action results-action--rescan" type="button" onClick={() => setScreen('recognition')}><RotateCcw size={16} /> 다시 분석하기</button>
+              <button className="results-action results-action--rescan" type="button" onClick={onRestart}><RotateCcw size={16} /> 다시 분석하기</button>
               <button className="results-action results-action--save" type="button" onClick={saveResult} disabled={saving}><Save size={16} /> {saving ? '저장 중…' : '결과 저장'}</button>
             </div>
           </div>
