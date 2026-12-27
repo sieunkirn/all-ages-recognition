@@ -168,8 +168,20 @@ export default function RecognitionFlow() {
                 <span className="results-arrow results-arrow--two"><ChevronRight /></span>
                 <span className="results-arrow results-arrow--three"><ChevronRight /></span>
               </div>
-              <div className="results-timeline" aria-label="생장 단계 타임라인">
-                {lifeStages.map(({ label }, index) => <button key={label} type="button" aria-label={`${label} 타임라인 선택`} aria-pressed={selectedStage === index} className={selectedStage === index ? 'is-selected' : ''} onClick={() => setSelectedStage(index)} />)}
+              <div className="results-timeline" style={{ '--stage-progress': `${(selectedStage / (lifeStages.length - 1)) * 100}%` } as React.CSSProperties}>
+                <div className="results-timeline-stops" aria-hidden="true">
+                  {lifeStages.map(({ label }, index) => <span className={`${index <= selectedStage ? 'is-reached' : ''}${selectedStage === index ? ' is-current' : ''}`} key={label} />)}
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max={lifeStages.length - 1}
+                  step="1"
+                  value={selectedStage}
+                  aria-label="생애 단계 슬라이더"
+                  aria-valuetext={lifeStages[selectedStage].label}
+                  onChange={(event) => setSelectedStage(Number(event.currentTarget.value))}
+                />
               </div>
             </div>
             <div
