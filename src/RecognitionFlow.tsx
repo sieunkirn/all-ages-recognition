@@ -4,6 +4,24 @@ import { toPng } from 'html-to-image'
 import './RecognitionFlow.css'
 
 type Screen = 'recognition' | 'complete' | 'results'
+type ProfileInfo = {
+  name: string
+  age: string
+  gender: string
+  nationality: string
+  occupation: string
+}
+type ProfileField = keyof ProfileInfo
+
+const randomChoice = (items: string[]) => items[Math.floor(Math.random() * items.length)]
+const createRandomProfile = (): ProfileInfo => ({
+  name: randomChoice(['김서윤', '박지훈', '나오미 아르젠토', '이도윤', '사토 유키', '강민서']),
+  age: randomChoice(['19', '24', '31', '42', '56']),
+  gender: randomChoice(['여성', '남성']),
+  nationality: randomChoice(['대한민국', '일본', '미국', '이탈리아', '한국·일본']),
+  occupation: randomChoice(['시스템 엔지니어', '연구원', '의사', '기자', '학생', '보안 분석가']),
+})
+
 const lifeStages = [
   { label: '유아기', icon: Baby },
   { label: '청년기', icon: UserRound },
@@ -16,6 +34,7 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
   const [photo, setPhoto] = useState<File | null>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [scanning, setScanning] = useState(false)
+  const [profile, setProfile] = useState<ProfileInfo>({ name: '', age: '', gender: '', nationality: '', occupation: '' })
   const inputRef = useRef<HTMLInputElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
   const scanTimer = useRef<number | null>(null)
@@ -39,9 +58,22 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
     if (!file || !file.type.startsWith('image/')) return
     setPhoto(file)
     setPreview(URL.createObjectURL(file))
-    setScanning(true)
+    setProfile(createRandomProfile())
+    setScanning(false)
     setScreen('recognition')
     if (scanTimer.current !== null) window.clearTimeout(scanTimer.current)
+    scanTimer.current = null
+  }
+
+  const profileComplete = Object.values(profile).every(value => value.trim().length > 0)
+
+  const updateProfile = (field: ProfileField, value: string) => {
+    setProfile(current => ({ ...current, [field]: value }))
+  }
+
+  const startRecognition = () => {
+    if (!photo || !profileComplete || scanning) return
+    setScanning(true)
     scanTimer.current = window.setTimeout(() => {
       setScanning(false)
       setScreen('complete')
@@ -116,12 +148,50 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
                       <i>.</i><i>.</i><i>.</i>
                     </span>
                   </>
-                ) : photo ? '사진이 등록되었습니다' : '해골 이미지를 눌러 사진을 등록하세요'}
+                ) : photo ? '프로필 정보를 확인해 주세요' : '해골 이미지를 눌러 사진을 등록하세요'}
               </div>
             </div>
 
-            <div className="recognition-panel" aria-hidden="true">
+            <div className="recognition-panel">
               <img src="/images/recognition-panel-grid.webp" alt="" draggable={false} />
+              <div className="recognition-profile">
+                <div className="recognition-profile__heading">
+                  <strong>인물 프로필</strong>
+                  <span>수정 가능</span>
+                </div>
+                <div className="recognition-profile__fields">
+                  {([
+                    ['name', '이름'],
+                    ['age', '나이'],
+                    ['gender', '성별'],
+                    ['nationality', '국적'],
+                    ['occupation', '직업'],
+                  ] as const).map(([field, label]) => (
+                    <label className="recognition-profile__field" key={field}>
+                      <span>{label}</span>
+                      <input
+                        type={field === 'age' ? 'number' : 'text'}
+                        value={profile[field]}
+                        min={field === 'age' ? 1 : undefined}
+                        max={field === 'age' ? 120 : undefined}
+                        placeholder={photo ? '입력하세요' : '사진을 등록해 주세요'}
+                        disabled={!photo || scanning}
+                        onChange={(event) => updateProfile(field, event.currentTarget.value)}
+                        aria-label={label}
+                      />
+                      {field === 'age' && <small>세</small>}
+                    </label>
+                  ))}
+                </div>
+                <button
+                  className="recognition-profile__submit"
+                  type="button"
+                  disabled={!profileComplete || scanning}
+                  onClick={startRecognition}
+                >
+                  {scanning ? '사진 확인 중' : '생장인식 시작'}
+                </button>
+              </div>
             </div>
           </div>
         </section>

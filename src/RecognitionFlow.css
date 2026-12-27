@@ -220,7 +220,7 @@
   width: 52.53%;
   height: 38.33%;
   overflow: hidden;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .recognition-panel > img {
@@ -229,7 +229,86 @@
   width:100%;
   height:123.33%;
   object-fit:fill;
+  pointer-events:none;
 }
+
+.recognition-profile {
+  position:absolute;
+  inset:0;
+  color:#d9f6ff;
+  font-family:Galmuri14,Galmuri11,sans-serif;
+}
+.recognition-profile__heading {
+  position:absolute;
+  top:6%;
+  left:4.3%;
+  right:4.3%;
+  height:13%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  text-shadow:0 1px 7px #06101a;
+}
+.recognition-profile__heading strong { font-size:clamp(12px,1.2vw,17px); font-weight:500; }
+.recognition-profile__heading span { color:#75b5c4; font:clamp(7px,.65vw,9px) 'DM Mono',Consolas,monospace; letter-spacing:.08em; }
+.recognition-profile__fields {
+  position:absolute;
+  top:23%;
+  left:4.2%;
+  right:4.2%;
+  bottom:14%;
+  display:grid;
+  grid-template-rows:repeat(5,minmax(0,1fr));
+}
+.recognition-profile__field {
+  min-width:0;
+  display:grid;
+  grid-template-columns:15% minmax(0,1fr) auto;
+  align-items:center;
+  gap:1.2%;
+  color:#a8d5df;
+  text-shadow:0 1px 6px #06101a;
+}
+.recognition-profile__field>span { font-size:clamp(9px,.85vw,12px); }
+.recognition-profile__field input {
+  min-width:0;
+  width:100%;
+  height:70%;
+  padding:0 4px;
+  border:1px solid transparent;
+  border-radius:2px;
+  outline:0;
+  background:transparent;
+  color:#effaff;
+  font-family:Galmuri14,Galmuri11,sans-serif;
+  font-size:clamp(10px,1vw,14px);
+  text-shadow:0 1px 6px #06101a;
+}
+.recognition-profile__field input:focus { border-color:rgb(121 238 249 / 45%); background:rgb(5 29 46 / 42%); }
+.recognition-profile__field input:disabled { color:#d7edf2; opacity:.9; }
+.recognition-profile__field input::placeholder { color:rgb(151 191 203 / 58%); font-size:.82em; }
+.recognition-profile__field input::-webkit-inner-spin-button { opacity:.45; }
+.recognition-profile__field small { padding-right:4px; color:#8dbbc6; font-size:clamp(8px,.72vw,10px); }
+.recognition-profile__submit {
+  position:absolute;
+  right:4.3%;
+  bottom:2.5%;
+  width:25%;
+  height:8.5%;
+  min-height:24px;
+  border:1px solid #68e8f1;
+  border-radius:4px;
+  background:linear-gradient(135deg,#43d2df,#219caf);
+  box-shadow:0 0 13px rgb(51 223 237 / 22%),inset 0 1px rgb(223 255 255 / 40%);
+  color:#052b3a;
+  font-family:Galmuri14,Galmuri11,sans-serif;
+  font-size:clamp(8px,.8vw,11px);
+  cursor:pointer;
+  transition:filter 180ms ease,opacity 180ms ease,transform 180ms ease;
+}
+.recognition-profile__submit:hover:not(:disabled) { filter:brightness(1.12); transform:translateY(-1px); }
+.recognition-profile__submit:focus-visible { outline:2px solid #d4ffff; outline-offset:2px; }
+.recognition-profile__submit:disabled { border-color:rgb(112 165 178 / 44%); background:rgb(43 83 98 / 70%); color:#8baab3; opacity:.68; cursor:not-allowed; }
 
 .recognition-panel__copy {
   position: absolute;
@@ -401,8 +480,14 @@
   .recognition-subject { top:6%; left:5%; width:90%; height:13%; }
   .recognition-subject > img { top:-3%; height:125%; }
   .recognition-subject__status { top:27%; font-size:12px; }
-  .recognition-panel { top:62%; left:5%; width:90%; height:25%; }
+  .recognition-panel { top:62%; left:5%; width:90%; height:31%; }
   .recognition-panel > img { height:125%; }
+  .recognition-profile__heading strong { font-size:14px; }
+  .recognition-profile__heading span { font-size:8px; }
+  .recognition-profile__field { grid-template-columns:18% minmax(0,1fr) auto; }
+  .recognition-profile__field>span { font-size:10px; }
+  .recognition-profile__field input { font-size:12px; }
+  .recognition-profile__submit { width:29%; height:9%; font-size:9px; }
   .complete-window { top:31%; left:4%; width:92%; height:25%; }
   .complete-banner { top:27%; left:0%; width:100%; height:48%; }
   .results-header-frame { top:9%; left:18%; width:64%; height:7%; gap:5px; padding:0 5px; }
