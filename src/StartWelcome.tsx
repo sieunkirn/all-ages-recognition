@@ -94,12 +94,7 @@ export default function StartWelcome({ onStart, visible = true }: StartWelcomePr
           >
             <span
               className="welcome-screen__gauge-fill"
-              style={{ clipPath: `inset(0 ${100 - progress}% 0 0 round 999px)` }}
-            />
-            <i
-              className="welcome-screen__gauge-marker"
-              style={{ left: `${progress}%`, opacity: progress > 0 ? 1 : 0 }}
-              aria-hidden="true"
+              style={{ width: `${progress}%` }}
             />
           </div>
         )}

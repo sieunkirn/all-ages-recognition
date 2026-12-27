@@ -221,6 +221,8 @@
   left: 3%;
   width: 93%;
   height: 6.4%;
+  box-sizing: border-box;
+  padding-inline: 2px;
   overflow: hidden;
   border-radius: 999px;
   pointer-events: none;
@@ -228,29 +230,29 @@
 }
 
 .welcome-screen__gauge-fill {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  display: block;
+  height: 100%;
   border-radius: inherit;
   background: repeating-linear-gradient(
     105deg,
     transparent 0 7px,
-    rgb(107 255 249 / 58%) 7px 11px,
-    transparent 11px 18px
+    rgb(107 255 249 / 58%) 7px 9.5px,
+    transparent 9.5px 19px
   );
-  filter: drop-shadow(0 0 2px rgb(62 255 247 / 34%));
-  will-change: clip-path;
+  filter: drop-shadow(0 0 1px rgb(62 255 247 / 18%));
 }
 
-.welcome-screen__gauge-marker {
+.welcome-screen__gauge-fill::after {
   position: absolute;
-  top: 50%;
-  width: 3px;
-  height: 82%;
-  transform: translate(-50%, -50%);
+  top: 0;
+  right: -2px;
+  width: 4px;
+  height: 100%;
   border-radius: 999px;
   background: #c9ffff;
-  box-shadow: 0 0 8px 3px rgb(89 255 249 / 48%);
-  transition: opacity 120ms linear;
+  box-shadow: 0 0 10px 4px rgb(89 255 249 / 48%);
+  content: '';
 }
 
 .welcome-screen[data-leaving='true'] .welcome-screen__loading {
