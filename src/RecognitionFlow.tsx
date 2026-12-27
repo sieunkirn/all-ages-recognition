@@ -33,7 +33,7 @@ export default function RecognitionFlow() {
       setScanning(false)
       setScreen('complete')
       scanTimer.current = null
-    }, 3000)
+    }, 6000)
   }
 
   return (
