@@ -254,12 +254,7 @@
   animation:banner-arrive 850ms 100ms cubic-bezier(.22,.61,.36,1) both;
 }
 .complete-banner img { position:absolute; top:-9.63%; left:0; width:100%; height:122.32%; max-width:none; object-fit:fill; pointer-events:none; }
-.complete-banner__action { position:absolute; right:6%; bottom:7%; display:flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid rgb(176 246 255 / 65%); background:rgb(6 29 48 / 88%); color:#c9faff; font:10px 'DM Mono',Consolas,monospace; letter-spacing:.1em; opacity:0; transform:translateY(5px); transition:opacity 220ms ease,transform 220ms ease; }
-.complete-banner:hover .complete-banner__action,.complete-banner:focus-visible .complete-banner__action { opacity:1; transform:translateY(0); }
 .complete-banner:focus-visible { outline:2px solid #b8fbff; outline-offset:-8px; }
-.complete-engine-note { position:absolute; z-index:3; bottom:8.5%; left:50%; display:flex; align-items:center; gap:10px; transform:translateX(-50%); color:#83b1c0; font:clamp(7px,.65vw,9px) 'DM Mono',Consolas,monospace; letter-spacing:.12em; white-space:nowrap; }
-.complete-engine-note span { width:5px; height:5px; border-radius:50%; background:#65dfd4; box-shadow:0 0 8px #65dfd4; }
-.complete-engine-note i { width:1px; height:10px; background:#426f80; }
 
 .results-artboard { display:grid; place-items:center; }
 .results-topline { position:absolute; z-index:1; top:7.4%; left:7.6%; display:flex; align-items:center; gap:12px; color:#9ad6e5; font:clamp(8px,.7vw,10px) 'DM Mono',Consolas,monospace; letter-spacing:.14em; }
@@ -330,8 +325,6 @@
   .recognition-screen-code { left:9%; bottom:10%; font-size:7px; }
   .complete-window { top:31%; left:4%; width:92%; height:25%; }
   .complete-banner { top:27%; left:0%; width:100%; height:48%; }
-  .complete-banner__action { right:9%; bottom:8%; opacity:1; transform:none; font-size:9px; }
-  .complete-engine-note { bottom:14%; font-size:7px; }
   .results-topline { top:6%; left:6%; font-size:7px; }
   .results-window { width:88%; min-height:auto; padding:17px; }
   .results-window__head { align-items:flex-start; gap:12px; }
@@ -363,7 +356,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .recognition-flow,.recognition-scene,.complete-banner,.results-window { animation-duration:1ms!important; animation-delay:0ms!important; }
-  .recognition-photo__focus,.recognition-photo__hint,.complete-banner__action { transition-duration:1ms; }
+  .recognition-photo__focus,.recognition-photo__hint { transition-duration:1ms; }
   .recognition-photo__reveal,.recognition-photo__reveal::after { animation-duration:1ms; animation-delay:0ms; }
   .recognition-photo__scanline { animation-duration:1ms; }
 }

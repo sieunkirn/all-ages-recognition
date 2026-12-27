@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, ImagePlus, RotateCcw, Upload } from 'lucide-react'
+import { ArrowLeft, Check, ImagePlus, RotateCcw, Upload } from 'lucide-react'
 import './RecognitionFlow.css'
 
 type Screen = 'recognition' | 'complete' | 'results'
@@ -102,9 +102,7 @@ export default function RecognitionFlow() {
             </div>
             <button className="complete-banner" onClick={() => setScreen('results')} type="button" aria-label="결과 화면 보기">
               <img src="/images/recognition-complete-underlay.webp" alt="생장인식 완료, All-Ages Recognition complete" draggable={false} />
-              <span className="complete-banner__action"><span>결과 보기</span><ArrowRight size={16} /></span>
             </button>
-            <div className="complete-engine-note"><span /> DEMO PREVIEW <i /> AI ENGINE OFFLINE</div>
           </div>
         </section>
       )}
