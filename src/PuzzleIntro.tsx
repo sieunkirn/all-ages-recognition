@@ -18,7 +18,7 @@ export default function PuzzleIntro({ docking, handingOff, onActivate, onComplet
       <div className="puzzle-intro__artboard">
         <img
           className="puzzle-intro__background"
-          src="/images/neon-hud-start-background.png"
+          src="/images/neon-grid-puzzle-background.png"
           alt=""
           draggable={false}
         />
