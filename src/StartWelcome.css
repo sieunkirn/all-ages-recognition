@@ -233,11 +233,11 @@
   border-radius: inherit;
   background: repeating-linear-gradient(
     105deg,
-    transparent 0 31px,
-    rgb(107 255 249 / 72%) 31px 39px,
-    transparent 39px 70px
+    transparent 0 7px,
+    rgb(107 255 249 / 58%) 7px 11px,
+    transparent 11px 18px
   );
-  filter: drop-shadow(0 0 4px rgb(62 255 247 / 58%));
+  filter: drop-shadow(0 0 2px rgb(62 255 247 / 34%));
   will-change: clip-path;
 }
 
