@@ -18,7 +18,7 @@ export default function PuzzleIntro({ docking, handingOff, onActivate, onComplet
       <div className="puzzle-intro__artboard">
         <img
           className="puzzle-intro__background"
-          src="/images/figma-holographic-background.png"
+          src="/images/figma-holographic-background-clean.png"
           alt=""
           draggable={false}
         />
