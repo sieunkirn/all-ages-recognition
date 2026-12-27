@@ -186,20 +186,15 @@
 
 .recognition-subject__status {
   position: absolute;
+  top: 61%;
   left: 3.4%;
   right: 3%;
-  bottom: 7%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #b7dce9;
-  font: 9px 'DM Mono', Consolas, monospace;
-  letter-spacing: .075em;
+  color: #c5deea;
+  font-size: clamp(10px, 1vw, 14px);
+  font-weight: 500;
+  letter-spacing: .01em;
+  text-shadow: 0 1px 6px #06101a;
 }
-
-.recognition-status-dot { width: 5px; height: 5px; border-radius: 50%; background:#69ffef; box-shadow:0 0 9px #64fff3; }
-.recognition-subject__status b { font-weight: 500; }
-.recognition-subject__status small { margin-left:auto; color:#6c9baa; font-size:8px; }
 
 .recognition-panel {
   position: absolute;
@@ -324,7 +319,7 @@
   .recognition-photo__hint { right:8%; bottom:8%; }
   .recognition-subject { top:6%; left:5%; width:90%; height:13%; }
   .recognition-subject > img { top:-3%; height:125%; }
-  .recognition-subject__status { bottom:8%; font-size:8px; }
+  .recognition-subject__status { top:61%; font-size:10px; }
   .recognition-panel { top:62%; left:5%; width:90%; height:25%; }
   .recognition-panel > img { height:125%; }
   .recognition-panel__copy { inset:18% 8% 10%; }

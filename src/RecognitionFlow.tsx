@@ -82,22 +82,13 @@ export default function RecognitionFlow() {
             <div className="recognition-subject" aria-hidden="true">
               <img src="/images/recognition-subject-tag.webp" alt="" draggable={false} />
               <div className="recognition-subject__status">
-                <span className="recognition-status-dot" />
-                <b>{scanning ? 'IMAGE SCANNING' : photo ? 'IMAGE LOADED' : 'READY FOR INPUT'}</b>
-                <small>{scanning ? 'PLEASE WAIT' : photo ? 'LOCAL PREVIEW' : 'SELECT THE SKULL IMAGE'}</small>
+                {scanning ? '사진 확인 중' : photo ? '사진이 등록되었습니다' : '해골 이미지를 눌러 사진을 등록하세요'}
               </div>
             </div>
 
             <div className="recognition-panel" aria-hidden="true">
               <img src="/images/recognition-panel-grid.webp" alt="" draggable={false} />
-              <div className="recognition-panel__copy">
-                <span className="recognition-panel__eyebrow">{scanning ? 'SCANNING SUBJECT' : 'IDENTITY INPUT'}</span>
-                <strong>{scanning ? '이미지 확인 중' : photo ? '사진이 등록되었습니다' : '해골 이미지를 눌러\n사진을 등록하세요'}</strong>
-                <span>{scanning ? 'LOCAL IMAGE PROCESSING' : 'PHOTO UPLOAD · LOCAL SESSION'}</span>
-                <div className="recognition-panel__rule"><i className={scanning ? 'is-active' : ''} /></div>
-              </div>
             </div>
-            <div className="recognition-screen-code" aria-hidden="true">PB / MEO 520 <i /> {scanning ? 'SCANNING' : 'SYSTEM READY'}</div>
           </div>
         </section>
       )}
