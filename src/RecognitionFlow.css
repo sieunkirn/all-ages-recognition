@@ -257,6 +257,41 @@
 .complete-banner:focus-visible { outline:2px solid #b8fbff; outline-offset:-8px; }
 
 .results-artboard { overflow: hidden; }
+.results-radar-sweep {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 81.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: conic-gradient(
+    from 55deg,
+    rgb(106 255 255 / 72%) 0deg,
+    rgb(54 232 245 / 38%) 0.7deg,
+    rgb(36 190 224 / 15%) 2deg,
+    rgb(27 171 213 / 5%) 28deg,
+    transparent 43deg,
+    transparent 360deg
+  );
+  mix-blend-mode: screen;
+  animation: results-radar-rotate 13s linear infinite;
+  pointer-events: none;
+}
+.results-radar-sweep::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 50%;
+  transform: translateX(-50%) rotate(55deg);
+  transform-origin: 50% 100%;
+  border-radius: 2px;
+  background: linear-gradient(to top, rgb(81 240 255 / 4%), #66fbff 96%);
+  box-shadow: 0 0 14px 2px rgb(45 237 255 / 56%);
+  content: '';
+}
 .results-header-frame,.results-subject-frame,.results-progression-frame,.results-rescan-frame {
   position:absolute;
   z-index:1;
@@ -321,6 +356,7 @@
 .results-action:disabled { cursor:wait; opacity:.72; }
 
 @keyframes recognition-flow-enter { from { opacity:0; } to { opacity:1; } }
+@keyframes results-radar-rotate { from { transform:translate(-50%,-50%) rotate(0deg); } to { transform:translate(-50%,-50%) rotate(360deg); } }
 @keyframes scene-reveal { from { opacity:0; filter:brightness(.72); } to { opacity:1; filter:brightness(1); } }
 @keyframes banner-arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 @keyframes result-window-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
@@ -339,6 +375,7 @@
 @media (max-width: 700px) {
   .recognition-artboard { width:100vw; height:100svh; aspect-ratio:auto; }
   .recognition-bg { object-fit:cover; }
+  .results-radar-sweep { width:130.2svh; }
   .recognition-frame { top:17%; left:17%; width:66%; height:47%; }
   .recognition-frame img { top:-4%; left:-5%; width:110%; height:110%; }
   .recognition-photo { top:20%; left:22%; width:56%; height:42%; }
@@ -381,6 +418,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .recognition-flow,.recognition-scene,.complete-banner { animation-duration:1ms!important; animation-delay:0ms!important; }
+  .results-radar-sweep { animation:none; }
   .recognition-photo__focus,.recognition-photo__hint { transition-duration:1ms; }
   .recognition-photo__reveal,.recognition-photo__reveal::after { animation-duration:1ms; animation-delay:0ms; }
   .recognition-photo__scanline { animation-duration:1ms; }

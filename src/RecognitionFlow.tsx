@@ -68,7 +68,7 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
       {screen === 'recognition' && (
         <section className="recognition-scene recognition-scene--screen" aria-label="인식 화면">
           <div className="recognition-artboard">
-            <img className="recognition-bg" src="/images/recognition-screen-background.webp" alt="" draggable={false} />
+            <img className="recognition-bg" src="/images/neon-puzzle-hud-background.png" alt="" draggable={false} />
 
             <div className="recognition-frame" aria-hidden="true">
               <img src="/images/recognition-skull-primary.webp" alt="" draggable={false} />
@@ -137,7 +137,8 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
       {screen === 'results' && (
         <section className="recognition-scene recognition-scene--results" aria-label="결과 화면">
           <div className="recognition-artboard results-artboard" ref={resultsRef} style={{ '--subject-width': `${subjectWidth}%` } as React.CSSProperties}>
-            <img className="recognition-bg" src="/images/recognition-results-background.webp" alt="" draggable={false} />
+            <img className="recognition-bg" src="/images/radar-result-background.png" alt="" draggable={false} />
+            <div className="results-radar-sweep" aria-hidden="true" />
             <div className="results-header-frame"><strong>생장인식 완료</strong><i /><span>All-Ages Recognition Complete</span></div>
             <div className="results-subject-frame">
               {preview && <img src={preview} alt="업로드한 사진" />}
