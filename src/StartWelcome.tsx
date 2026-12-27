@@ -60,8 +60,10 @@ export default function StartWelcome({ onStart, visible = true }: StartWelcomePr
     <main
       className="welcome-screen"
       data-visible={visible}
+      data-launching={launching || undefined}
       data-leaving={leaving || undefined}
       aria-label="All-Ages Recognition 시작 화면"
+      onClick={handleStart}
       onPointerMove={handlePointerMove}
       onPointerLeave={(event) => {
         event.currentTarget.style.setProperty('--pointer-x', '0px')
@@ -102,7 +104,7 @@ export default function StartWelcome({ onStart, visible = true }: StartWelcomePr
             </div>
           </div>
         ) : (
-          <button className="welcome-screen__start" onClick={handleStart}>
+          <button className="welcome-screen__start" type="button">
             <span>시작하기</span>
             <i className="welcome-screen__start-indicator" aria-hidden="true" />
           </button>
