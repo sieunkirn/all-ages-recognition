@@ -76,6 +76,28 @@
 
 .recognition-photo:disabled { cursor: wait; }
 .recognition-photo:focus-visible { outline: 2px solid #8cfaff; outline-offset: -6px; }
+.recognition-photo__reveal {
+  position:absolute;
+  z-index:1;
+  inset:0;
+  overflow:hidden;
+  clip-path:inset(100% 0 0);
+  animation: skull-scan-reveal 2.2s cubic-bezier(.2,.68,.22,1) 180ms both;
+  pointer-events:none;
+}
+.recognition-photo__reveal::after {
+  position:absolute;
+  z-index:2;
+  top:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,transparent 0%,#72ffff 17%,#d9ffff 50%,#72ffff 83%,transparent 100%);
+  box-shadow:0 0 9px 2px rgb(80 255 255 / 62%),0 0 28px 8px rgb(31 216 255 / 30%);
+  content:'';
+  opacity:0;
+  animation: skull-scan-line 2.2s cubic-bezier(.2,.68,.22,1) 180ms both;
+}
 .recognition-photo__skull,
 .recognition-photo__uploaded {
   position: absolute;
@@ -280,6 +302,16 @@
 @keyframes banner-arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 @keyframes result-window-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 @keyframes face-scan { from { top:10%; } to { top:80%; } }
+@keyframes skull-scan-reveal {
+  0% { clip-path:inset(100% 0 0); }
+  82%,100% { clip-path:inset(0 0 0); }
+}
+@keyframes skull-scan-line {
+  0% { top:100%; opacity:0; }
+  7% { opacity:.94; }
+  82% { top:0; opacity:.94; }
+  100% { top:0; opacity:0; }
+}
 
 @media (max-width: 700px) {
   .recognition-artboard { width:100vw; height:100svh; aspect-ratio:auto; }
@@ -336,5 +368,6 @@
 @media (prefers-reduced-motion: reduce) {
   .recognition-flow,.recognition-scene,.complete-banner,.results-window { animation-duration:1ms!important; animation-delay:0ms!important; }
   .recognition-photo__focus,.recognition-photo__hint,.complete-banner__action { transition-duration:1ms; }
+  .recognition-photo__reveal,.recognition-photo__reveal::after { animation-duration:1ms; animation-delay:0ms; }
   .recognition-photo__scanline { animation-duration:1ms; }
 }

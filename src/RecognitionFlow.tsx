@@ -55,9 +55,13 @@ export default function RecognitionFlow() {
               disabled={scanning}
             >
               {preview ? (
-                <img className="recognition-photo__uploaded" src={preview} alt={`${photo?.name ?? '업로드한 사진'} 미리보기`} draggable={false} />
+                <span className="recognition-photo__reveal" key={preview}>
+                  <img className="recognition-photo__uploaded" src={preview} alt={`${photo?.name ?? '업로드한 사진'} 미리보기`} draggable={false} />
+                </span>
               ) : (
-                <img className="recognition-photo__skull" src="/images/recognition-skull-secondary.webp" alt="사진 업로드 영역" draggable={false} />
+                <span className="recognition-photo__reveal" key="default-skull">
+                  <img className="recognition-photo__skull" src="/images/recognition-skull-secondary.webp" alt="사진 업로드 영역" draggable={false} />
+                </span>
               )}
               <span className="recognition-photo__focus" aria-hidden="true" />
               {scanning && <span className="recognition-photo__scanline" aria-hidden="true" />}
