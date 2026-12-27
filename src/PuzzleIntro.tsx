@@ -1,4 +1,5 @@
 import { type TransitionEvent } from 'react'
+import { publicImage } from './publicImage'
 import './PuzzleIntro.css'
 
 type PuzzleIntroProps = {
@@ -18,7 +19,7 @@ export default function PuzzleIntro({ docking, handingOff, onActivate, onComplet
       <div className="puzzle-intro__artboard">
         <img
           className="puzzle-intro__background"
-          src="/images/neon-grid-puzzle-background.png"
+          src={publicImage('neon-grid-puzzle-background.png')}
           alt=""
           draggable={false}
         />
@@ -28,7 +29,7 @@ export default function PuzzleIntro({ docking, handingOff, onActivate, onComplet
               <div className="puzzle-intro__crop-rotator">
                 <div className="puzzle-intro__crop">
                   <img
-                    src="/images/figma-start-wordmark.png"
+                    src={publicImage('figma-start-wordmark.png')}
                     alt=""
                     draggable={false}
                   />

@@ -1,5 +1,6 @@
 import './StartWelcome.css'
 import { type PointerEvent, useEffect, useState } from 'react'
+import { publicImage } from './publicImage'
 
 type StartWelcomeProps = {
   onStart: () => void
@@ -73,13 +74,13 @@ export default function StartWelcome({ onStart, visible = true }: StartWelcomePr
       <div className="welcome-screen__artboard">
         <img
           className="welcome-screen__background"
-          src="/images/neon-hud-start-background.png"
+          src={publicImage('neon-hud-start-background.png')}
           alt=""
           draggable={false}
         />
         <img
           className="welcome-screen__wordmark"
-          src="/images/figma-start-wordmark.png"
+          src={publicImage('figma-start-wordmark.png')}
           alt="생장인식, All-Ages Recognition"
           draggable={false}
         />
