@@ -196,6 +196,21 @@
   letter-spacing: .01em;
   text-shadow: 0 1px 6px #06101a;
 }
+.recognition-subject__dots {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .12em;
+  margin-left: .2em;
+}
+.recognition-subject__dots i {
+  display: inline-block;
+  min-width: .28em;
+  font-style: normal;
+  opacity: .12;
+  animation: recognition-wait-dot 900ms ease-in-out infinite;
+}
+.recognition-subject__dots i:nth-child(2) { animation-delay: 150ms; }
+.recognition-subject__dots i:nth-child(3) { animation-delay: 300ms; }
 
 .recognition-panel {
   position: absolute;
@@ -357,6 +372,7 @@
 
 @keyframes recognition-flow-enter { from { opacity:0; } to { opacity:1; } }
 @keyframes results-radar-rotate { from { transform:translate(-50%,-50%) rotate(0deg); } to { transform:translate(-50%,-50%) rotate(360deg); } }
+@keyframes recognition-wait-dot { 0%,100% { opacity:.12; } 36%,70% { opacity:1; } }
 @keyframes scene-reveal { from { opacity:0; filter:brightness(.72); } to { opacity:1; filter:brightness(1); } }
 @keyframes banner-arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 @keyframes result-window-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
@@ -419,6 +435,7 @@
 @media (prefers-reduced-motion: reduce) {
   .recognition-flow,.recognition-scene,.complete-banner { animation-duration:1ms!important; animation-delay:0ms!important; }
   .results-radar-sweep { animation:none; }
+  .recognition-subject__dots i { opacity:.72; animation:none; }
   .recognition-photo__focus,.recognition-photo__hint { transition-duration:1ms; }
   .recognition-photo__reveal,.recognition-photo__reveal::after { animation-duration:1ms; animation-delay:0ms; }
   .recognition-photo__scanline { animation-duration:1ms; }

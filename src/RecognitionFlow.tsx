@@ -109,7 +109,14 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
             <div className="recognition-subject" aria-hidden="true">
               <img src="/images/recognition-subject-tag.webp" alt="" draggable={false} />
               <div className="recognition-subject__status">
-                {scanning ? '사진 확인 중' : photo ? '사진이 등록되었습니다' : '해골 이미지를 눌러 사진을 등록하세요'}
+                {scanning ? (
+                  <>
+                    사진 확인 중
+                    <span className="recognition-subject__dots" aria-hidden="true">
+                      <i>.</i><i>.</i><i>.</i>
+                    </span>
+                  </>
+                ) : photo ? '사진이 등록되었습니다' : '해골 이미지를 눌러 사진을 등록하세요'}
               </div>
             </div>
 
