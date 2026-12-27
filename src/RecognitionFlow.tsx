@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Check, ImagePlus, RotateCcw, Upload } from 'lucide-react'
+import { RotateCcw, Upload } from 'lucide-react'
 import './RecognitionFlow.css'
 
 type Screen = 'recognition' | 'complete' | 'results'
@@ -111,34 +111,19 @@ export default function RecognitionFlow() {
         <section className="recognition-scene recognition-scene--results" aria-label="결과 화면">
           <div className="recognition-artboard results-artboard">
             <img className="recognition-bg" src="/images/recognition-results-background.webp" alt="" draggable={false} />
-            <div className="results-topline">
-              <span>ALL-AGES RECOGNITION</span><i /> <span>ANALYSIS RESULT</span>
+            <div className="results-header-frame" aria-hidden="true" />
+            <div className="results-subject-frame">
+              {preview && <img src={preview} alt="업로드한 사진" />}
+              <i className="results-corner results-corner--tl" />
+              <i className="results-corner results-corner--tr" />
+              <i className="results-corner results-corner--bl" />
+              <i className="results-corner results-corner--br" />
             </div>
-            <div className="results-window">
-              <div className="results-window__head">
-                <div><span className="results-kicker">LOCAL SESSION / 01</span><h1>인식 결과</h1></div>
-                <span className="results-state"><Check size={14} /> IMAGE RECEIVED</span>
-              </div>
-              <div className="results-window__body">
-                <div className="results-photo">
-                  {preview && <img src={preview} alt="업로드한 사진" />}
-                  <div className="results-photo__corner" />
-                  <span><ImagePlus size={13} /> INPUT IMAGE</span>
-                </div>
-                <div className="results-summary">
-                  <div className="results-summary__status"><i /> DEMO MODE</div>
-                  <h2>사진 등록 완료</h2>
-                  <p>AI 인식 엔진이 연결되지 않아<br />유사도 분석 결과는 표시되지 않습니다.</p>
-                  <div className="results-file"><span>UPLOADED FILE</span><b title={photo?.name}>{photo?.name ?? '—'}</b></div>
-                  <div className="results-file"><span>ANALYSIS STATUS</span><b>ENGINE NOT CONNECTED</b></div>
-                </div>
-              </div>
-              <div className="results-window__foot">
-                <span>MODEL SCORE <b>NOT AVAILABLE</b></span>
-                <button type="button" onClick={() => setScreen('recognition')}><RotateCcw size={15} /> 다시 인식</button>
-              </div>
+            <div className="results-progression-frame" aria-hidden="true">
+              <div className="results-stage-frames"><i /><i /><i /><i /></div>
+              <div className="results-timeline"><i /><i /><i /><i /></div>
             </div>
-            <button className="results-back" type="button" onClick={() => setScreen('complete')}><ArrowLeft size={14} /> 완료 화면</button>
+            <button className="results-rescan-frame" type="button" aria-label="다시 인식" onClick={() => setScreen('recognition')}><RotateCcw size={17} /></button>
           </div>
         </section>
       )}
