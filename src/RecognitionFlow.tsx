@@ -155,9 +155,6 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
             <div className="recognition-panel">
               <img src="/images/recognition-panel-grid.webp" alt="" draggable={false} />
               <div className="recognition-profile">
-                <div className="recognition-profile__heading">
-                  <strong>인물 프로필</strong>
-                </div>
                 {photo ? (
                   <>
                     <div className="recognition-profile__fields">
@@ -225,9 +222,7 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
                       {scanning ? '사진 확인 중' : '생장인식 시작'}
                     </button>
                   </>
-                ) : (
-                  <div className="recognition-profile__empty">사진을 등록하면 프로필이 표시됩니다</div>
-                )}
+                ) : null}
               </div>
             </div>
           </div>

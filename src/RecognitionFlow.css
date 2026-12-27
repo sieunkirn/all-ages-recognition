@@ -216,33 +216,9 @@
   color:#d9f6ff;
   font-family:Galmuri14,Galmuri11,sans-serif;
 }
-.recognition-profile__heading {
-  position:absolute;
-  top:6%;
-  left:4.3%;
-  right:4.3%;
-  height:13%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  text-shadow:0 1px 7px #06101a;
-}
-.recognition-profile__heading strong { font-size:clamp(12px,1.2vw,17px); font-weight:500; }
-.recognition-profile__empty {
-  position:absolute;
-  top:23%;
-  left:5%;
-  right:5%;
-  bottom:14%;
-  display:grid;
-  place-items:center;
-  color:rgb(180 215 224 / 78%);
-  font-size:clamp(10px,.95vw,13px);
-  text-shadow:0 1px 7px #06101a;
-}
 .recognition-profile__fields {
   position:absolute;
-  top:23%;
+  top:8%;
   left:4.2%;
   right:4.2%;
   bottom:14%;
@@ -511,7 +487,6 @@
   .recognition-subject__status { top:27%; font-size:12px; }
   .recognition-panel { top:62%; left:5%; width:90%; height:31%; }
   .recognition-panel > img { height:125%; }
-  .recognition-profile__heading strong { font-size:14px; }
   .recognition-profile__field>span { width:18%; }
   .recognition-profile__field>span { font-size:10px; }
   .recognition-profile__field input { font-size:12px; }
