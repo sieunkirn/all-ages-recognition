@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronRight, RotateCcw, Save, Upload } from 'lucide-react'
+import { Accessibility, Baby, BriefcaseBusiness, ChevronRight, RotateCcw, Save, Upload, UserRound } from 'lucide-react'
 import { toPng } from 'html-to-image'
 import './RecognitionFlow.css'
 
 type Screen = 'recognition' | 'complete' | 'results'
+const lifeStages = [
+  { label: '유아기', age: '05', icon: Baby },
+  { label: '청년기', age: '20', icon: UserRound },
+  { label: '중년기', age: '40', icon: BriefcaseBusiness },
+  { label: '노년기', age: '70', icon: Accessibility },
+]
 
 export default function RecognitionFlow() {
   const [screen, setScreen] = useState<Screen>('recognition')
@@ -15,6 +21,7 @@ export default function RecognitionFlow() {
   const scanTimer = useRef<number | null>(null)
   const [saving, setSaving] = useState(false)
   const [subjectWidth, setSubjectWidth] = useState(25)
+  const [selectedStage, setSelectedStage] = useState(1)
 
   useEffect(() => () => {
     if (preview) URL.revokeObjectURL(preview)
@@ -137,14 +144,29 @@ export default function RecognitionFlow() {
               <i className="results-corner results-corner--bl" />
               <i className="results-corner results-corner--br" />
             </div>
-            <div className="results-progression-frame" aria-hidden="true">
-              <div className="results-stage-frames">
-                <i /><i /><i /><i />
+            <div className="results-progression-frame">
+              <div className="results-stage-frames" aria-label="생장 단계 선택">
+                {lifeStages.map(({ label, age, icon: StageIcon }, index) => (
+                  <button
+                    className={`results-stage-card${selectedStage === index ? ' is-selected' : ''}`}
+                    key={label}
+                    type="button"
+                    aria-label={`${label} 선택`}
+                    aria-pressed={selectedStage === index}
+                    onClick={() => setSelectedStage(index)}
+                  >
+                    <StageIcon aria-hidden="true" />
+                    <span>{label}</span>
+                    <small>{age}세</small>
+                  </button>
+                ))}
                 <span className="results-arrow results-arrow--one"><ChevronRight /></span>
                 <span className="results-arrow results-arrow--two"><ChevronRight /></span>
                 <span className="results-arrow results-arrow--three"><ChevronRight /></span>
               </div>
-              <div className="results-timeline"><i /><i /><i /><i /></div>
+              <div className="results-timeline" aria-label="생장 단계 타임라인">
+                {lifeStages.map(({ label }, index) => <button key={label} type="button" aria-label={`${label} 타임라인 선택`} aria-pressed={selectedStage === index} className={selectedStage === index ? 'is-selected' : ''} onClick={() => setSelectedStage(index)} />)}
+              </div>
             </div>
             <div
               className="results-resize-handle"
