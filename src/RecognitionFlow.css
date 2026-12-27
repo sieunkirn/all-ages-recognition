@@ -186,11 +186,12 @@
 
 .recognition-subject__status {
   position: absolute;
-  top: 61%;
+  top: 27%;
   left: 3.4%;
   right: 3%;
   color: #c5deea;
-  font-size: clamp(10px, 1vw, 14px);
+  font-family: Galmuri14, Galmuri11, sans-serif;
+  font-size: clamp(12px, 1vw, 15px);
   font-weight: 500;
   letter-spacing: .01em;
   text-shadow: 0 1px 6px #06101a;
@@ -319,7 +320,7 @@
   .recognition-photo__hint { right:8%; bottom:8%; }
   .recognition-subject { top:6%; left:5%; width:90%; height:13%; }
   .recognition-subject > img { top:-3%; height:125%; }
-  .recognition-subject__status { top:61%; font-size:10px; }
+  .recognition-subject__status { top:27%; font-size:12px; }
   .recognition-panel { top:62%; left:5%; width:90%; height:25%; }
   .recognition-panel > img { height:125%; }
   .recognition-panel__copy { inset:18% 8% 10%; }

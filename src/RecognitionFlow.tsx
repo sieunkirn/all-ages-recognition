@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ImagePlus, RotateCcw, Upload } from 'lucide-react'
+import 'galmuri/dist/galmuri.css'
 import './RecognitionFlow.css'
 
 type Screen = 'recognition' | 'complete' | 'results'
