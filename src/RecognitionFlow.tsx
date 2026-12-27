@@ -139,6 +139,10 @@ export default function RecognitionFlow() {
             <div className="results-header-frame"><strong>생장인식 완료</strong><i /><span>All-Ages Recognition Complete</span></div>
             <div className="results-subject-frame">
               {preview && <img src={preview} alt="업로드한 사진" />}
+              {(() => {
+                const SelectedIcon = lifeStages[selectedStage].icon
+                return <div className="results-selected-stage" aria-live="polite"><SelectedIcon aria-hidden="true" /><span>{lifeStages[selectedStage].label}</span></div>
+              })()}
               <i className="results-corner results-corner--tl" />
               <i className="results-corner results-corner--tr" />
               <i className="results-corner results-corner--bl" />
