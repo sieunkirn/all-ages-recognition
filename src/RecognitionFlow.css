@@ -239,17 +239,16 @@
 }
 .recognition-profile__field {
   min-width:0;
-  display:grid;
-  grid-template-columns:15% minmax(0,1fr) auto;
+  display:flex;
   align-items:center;
-  gap:1.2%;
+  gap:1.1%;
   color:#a8d5df;
   text-shadow:0 1px 6px #06101a;
 }
-.recognition-profile__field>span { font-size:clamp(9px,.85vw,12px); }
+.recognition-profile__field>span { width:17%; flex:none; font-size:clamp(9px,.85vw,12px); }
 .recognition-profile__field input {
   min-width:0;
-  width:100%;
+  flex:none;
   height:70%;
   padding:0 4px;
   border:1px solid transparent;
@@ -261,14 +260,18 @@
   font-size:clamp(10px,1vw,14px);
   text-shadow:0 1px 6px #06101a;
 }
+.recognition-profile__field--name input { width:29%; }
+.recognition-profile__field--age input { width:10%; }
+.recognition-profile__field--nationality input { width:25%; }
+.recognition-profile__field--occupation input { width:32%; }
 .recognition-profile__field input:focus { border-color:rgb(121 238 249 / 45%); background:rgb(5 29 46 / 42%); }
 .recognition-profile__field input:disabled { color:#d7edf2; opacity:.9; }
 .recognition-profile__field input::placeholder { color:rgb(151 191 203 / 58%); font-size:.82em; }
 .recognition-profile__field input::-webkit-inner-spin-button { opacity:.45; }
-.recognition-profile__field small { padding-right:4px; color:#8dbbc6; font-size:clamp(8px,.72vw,10px); }
 .recognition-profile__edit-name {
-  width:clamp(20px,2vw,27px);
+  width:clamp(28px,3vw,40px);
   aspect-ratio:1;
+  flex:none;
   display:grid;
   place-items:center;
   padding:0;
@@ -281,10 +284,10 @@
 .recognition-profile__edit-name svg { width:52%; height:52%; stroke-width:1.8; }
 .recognition-profile__edit-name:hover:not(:disabled) { background:#17627a; box-shadow:0 0 8px rgb(71 234 247 / 32%); }
 .recognition-profile__edit-name:disabled { opacity:.48; cursor:not-allowed; }
-.recognition-profile__gender-options { grid-column:2 / 4; min-width:0; display:flex; align-items:center; gap:7px; }
+.recognition-profile__gender-options { height:70%; min-width:0; display:flex; align-items:center; gap:7px; }
 .recognition-profile__gender-options button {
-  min-width:clamp(64px,7vw,92px);
-  height:70%;
+  min-width:clamp(90px,10vw,132px);
+  height:100%;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -498,10 +501,14 @@
   .recognition-panel { top:62%; left:5%; width:90%; height:31%; }
   .recognition-panel > img { height:125%; }
   .recognition-profile__heading strong { font-size:14px; }
-  .recognition-profile__field { grid-template-columns:18% minmax(0,1fr) auto; }
+  .recognition-profile__field>span { width:18%; }
   .recognition-profile__field>span { font-size:10px; }
   .recognition-profile__field input { font-size:12px; }
-  .recognition-profile__edit-name { width:23px; }
+  .recognition-profile__field--name input { width:37%; }
+  .recognition-profile__field--age input { width:14%; }
+  .recognition-profile__field--nationality input { width:33%; }
+  .recognition-profile__field--occupation input { width:40%; }
+  .recognition-profile__edit-name { width:25px; }
   .recognition-profile__gender-options { gap:4px; }
   .recognition-profile__gender-options button { min-width:58px; gap:3px; padding:0 5px; font-size:8px; }
   .recognition-profile__gender-options button svg { width:11px; height:11px; }

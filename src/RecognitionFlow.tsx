@@ -36,7 +36,7 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
   const [scanning, setScanning] = useState(false)
   const [profile, setProfile] = useState<ProfileInfo>({ name: '', age: '', gender: '', nationality: '', occupation: '' })
   const inputRef = useRef<HTMLInputElement>(null)
-  const nameInputRef = useRef<HTMLInputElement>(null)
+  const profileInputRefs = useRef<Partial<Record<ProfileField, HTMLInputElement>>>({})
   const resultsRef = useRef<HTMLDivElement>(null)
   const scanTimer = useRef<number | null>(null)
   const [saving, setSaving] = useState(false)
@@ -166,7 +166,7 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
                     ['nationality', '국적'],
                     ['occupation', '직업'],
                   ] as const).map(([field, label]) => field === 'gender' ? (
-                    <div className="recognition-profile__field" key={field} role="group" aria-label="성별 선택">
+                    <div className="recognition-profile__field recognition-profile__field--gender" key={field} role="group" aria-label="성별 선택">
                       <span>{label}</span>
                       <div className="recognition-profile__gender-options">
                         <button
@@ -186,10 +186,13 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
                       </div>
                     </div>
                   ) : (
-                    <label className="recognition-profile__field" key={field}>
+                    <label className={`recognition-profile__field recognition-profile__field--${field}`} key={field}>
                       <span>{label}</span>
                       <input
-                        ref={field === 'name' ? nameInputRef : undefined}
+                        ref={(element) => {
+                          if (element) profileInputRefs.current[field] = element
+                          else delete profileInputRefs.current[field]
+                        }}
                         type={field === 'age' ? 'number' : 'text'}
                         value={profile[field]}
                         min={field === 'age' ? 1 : undefined}
@@ -199,17 +202,14 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
                         onChange={(event) => updateProfile(field, event.currentTarget.value)}
                         aria-label={label}
                       />
-                      {field === 'age' && <small>세</small>}
-                      {field === 'name' && (
-                        <button
-                          className="recognition-profile__edit-name"
-                          type="button"
-                          aria-label="이름 수정"
-                          disabled={!photo || scanning}
-                          onMouseDown={(event) => event.preventDefault()}
-                          onClick={() => nameInputRef.current?.focus()}
-                        ><Pencil aria-hidden="true" /></button>
-                      )}
+                      <button
+                        className="recognition-profile__edit-name"
+                        type="button"
+                        aria-label={`${label} 수정`}
+                        disabled={!photo || scanning}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => profileInputRefs.current[field]?.focus()}
+                      ><Pencil aria-hidden="true" /></button>
                     </label>
                   ))}
                 </div>
