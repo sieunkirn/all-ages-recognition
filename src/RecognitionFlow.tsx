@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { RotateCcw, Save, Upload } from 'lucide-react'
+import { ChevronRight, RotateCcw, Save, Upload } from 'lucide-react'
 import { toPng } from 'html-to-image'
 import './RecognitionFlow.css'
 
@@ -14,6 +14,7 @@ export default function RecognitionFlow() {
   const resultsRef = useRef<HTMLDivElement>(null)
   const scanTimer = useRef<number | null>(null)
   const [saving, setSaving] = useState(false)
+  const [subjectWidth, setSubjectWidth] = useState(25)
 
   useEffect(() => () => {
     if (preview) URL.revokeObjectURL(preview)
@@ -126,7 +127,7 @@ export default function RecognitionFlow() {
 
       {screen === 'results' && (
         <section className="recognition-scene recognition-scene--results" aria-label="결과 화면">
-          <div className="recognition-artboard results-artboard" ref={resultsRef}>
+          <div className="recognition-artboard results-artboard" ref={resultsRef} style={{ '--subject-width': `${subjectWidth}%` } as React.CSSProperties}>
             <img className="recognition-bg" src="/images/recognition-results-background.webp" alt="" draggable={false} />
             <div className="results-header-frame"><strong>생장인식 완료</strong><i /><span>All-Ages Recognition Complete</span></div>
             <div className="results-subject-frame">
@@ -137,9 +138,44 @@ export default function RecognitionFlow() {
               <i className="results-corner results-corner--br" />
             </div>
             <div className="results-progression-frame" aria-hidden="true">
-              <div className="results-stage-frames"><i /><i /><i /><i /></div>
+              <div className="results-stage-frames">
+                <i /><i /><i /><i />
+                <span className="results-arrow results-arrow--one"><ChevronRight /></span>
+                <span className="results-arrow results-arrow--two"><ChevronRight /></span>
+                <span className="results-arrow results-arrow--three"><ChevronRight /></span>
+              </div>
               <div className="results-timeline"><i /><i /><i /><i /></div>
             </div>
+            <div
+              className="results-resize-handle"
+              role="separator"
+              aria-label="사진 영역 크기 조절"
+              aria-orientation="vertical"
+              aria-valuemin={18}
+              aria-valuemax={38}
+              aria-valuenow={Math.round(subjectWidth)}
+              tabIndex={0}
+              onPointerDown={(event) => {
+                event.currentTarget.setPointerCapture(event.pointerId)
+                const bounds = event.currentTarget.parentElement!.getBoundingClientRect()
+                const update = (clientX: number) => setSubjectWidth(Math.min(38, Math.max(18, ((clientX - bounds.left) / bounds.width) * 100 - 5.1)))
+                update(event.clientX)
+                const handle = event.currentTarget
+                const move = (moveEvent: PointerEvent) => update(moveEvent.clientX)
+                const finish = () => {
+                  handle.removeEventListener('pointermove', move)
+                  handle.removeEventListener('pointerup', finish)
+                  handle.removeEventListener('pointercancel', finish)
+                }
+                handle.addEventListener('pointermove', move)
+                handle.addEventListener('pointerup', finish)
+                handle.addEventListener('pointercancel', finish)
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'ArrowLeft') setSubjectWidth(value => Math.max(18, value - 1))
+                if (event.key === 'ArrowRight') setSubjectWidth(value => Math.min(38, value + 1))
+              }}
+            ><span aria-hidden="true" /></div>
             <div className="results-actions">
               <button className="results-action results-action--rescan" type="button" onClick={() => setScreen('recognition')}><RotateCcw size={16} /> 다시 분석하기</button>
               <button className="results-action results-action--save" type="button" onClick={saveResult} disabled={saving}><Save size={16} /> {saving ? '저장 중…' : '결과 저장'}</button>
