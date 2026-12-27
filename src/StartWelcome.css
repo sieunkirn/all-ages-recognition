@@ -214,10 +214,10 @@
 
 .welcome-screen__gauge {
   position: absolute;
-  top: 79.25%;
+  top: 71.7%;
   left: 4.55%;
   width: 90.9%;
-  height: 5.4%;
+  height: 15.8%;
   overflow: hidden;
   border-radius: 999px;
   pointer-events: none;
@@ -225,12 +225,15 @@
 }
 
 .welcome-screen__gauge > span {
-  position: relative;
+  position: absolute;
+  top: 50%;
+  left: 0;
   display: block;
-  height: 100%;
+  height: 58%;
   border-radius: inherit;
   background: linear-gradient(90deg, rgb(22 185 190 / 24%), rgb(41 225 225 / 36%) 65%, rgb(111 255 247 / 50%));
   box-shadow: inset 0 0 12px rgb(117 255 250 / 28%), 0 0 16px rgb(54 255 247 / 22%);
+  transform: translateY(-50%);
 }
 
 .welcome-screen__gauge > span::after {
@@ -295,10 +298,10 @@
   }
 
   .welcome-screen__gauge {
-    top: 79.25%;
+    top: 71.7%;
     left: 1%;
     width: 98%;
-    height: 5.4%;
+    height: 15.8%;
   }
 
   .welcome-screen__loading-label {
