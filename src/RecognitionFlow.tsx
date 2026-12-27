@@ -177,7 +177,7 @@ export default function RecognitionFlow() {
                   type="range"
                   min="0"
                   max={lifeStages.length - 1}
-                  step="0.01"
+                  step="any"
                   value={sliderValue}
                   aria-label="생애 단계 슬라이더"
                   aria-valuetext={lifeStages[selectedStage].label}
