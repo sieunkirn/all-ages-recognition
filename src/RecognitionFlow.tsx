@@ -22,6 +22,7 @@ export default function RecognitionFlow() {
   const [saving, setSaving] = useState(false)
   const [subjectWidth, setSubjectWidth] = useState(25)
   const [selectedStage, setSelectedStage] = useState(1)
+  const [sliderValue, setSliderValue] = useState(1)
 
   useEffect(() => () => {
     if (preview) URL.revokeObjectURL(preview)
@@ -157,7 +158,7 @@ export default function RecognitionFlow() {
                     type="button"
                     aria-label={`${label} 선택`}
                     aria-pressed={selectedStage === index}
-                    onClick={() => setSelectedStage(index)}
+                    onClick={() => { setSelectedStage(index); setSliderValue(index) }}
                   >
                     <StageIcon aria-hidden="true" />
                     <span>{label}</span>
@@ -168,7 +169,7 @@ export default function RecognitionFlow() {
                 <span className="results-arrow results-arrow--two"><ChevronRight /></span>
                 <span className="results-arrow results-arrow--three"><ChevronRight /></span>
               </div>
-              <div className="results-timeline" style={{ '--stage-progress': `${(selectedStage / (lifeStages.length - 1)) * 100}%` } as React.CSSProperties}>
+              <div className="results-timeline" style={{ '--stage-progress': `${(sliderValue / (lifeStages.length - 1)) * 100}%` } as React.CSSProperties}>
                 <div className="results-timeline-stops" aria-hidden="true">
                   {lifeStages.map(({ label }, index) => <span className={`${index <= selectedStage ? 'is-reached' : ''}${selectedStage === index ? ' is-current' : ''}`} key={label} />)}
                 </div>
@@ -176,11 +177,24 @@ export default function RecognitionFlow() {
                   type="range"
                   min="0"
                   max={lifeStages.length - 1}
-                  step="1"
-                  value={selectedStage}
+                  step="0.01"
+                  value={sliderValue}
                   aria-label="생애 단계 슬라이더"
                   aria-valuetext={lifeStages[selectedStage].label}
-                  onChange={(event) => setSelectedStage(Number(event.currentTarget.value))}
+                  onChange={(event) => {
+                    const value = Number(event.currentTarget.value)
+                    setSliderValue(value)
+                    setSelectedStage(Math.round(value))
+                  }}
+                  onKeyDown={(event) => {
+                    const direction = event.key === 'ArrowRight' || event.key === 'ArrowUp' ? 1 : event.key === 'ArrowLeft' || event.key === 'ArrowDown' ? -1 : 0
+                    if (direction) {
+                      event.preventDefault()
+                      const next = Math.max(0, Math.min(lifeStages.length - 1, Math.round(sliderValue) + direction))
+                      setSliderValue(next)
+                      setSelectedStage(next)
+                    }
+                  }}
                 />
               </div>
             </div>
