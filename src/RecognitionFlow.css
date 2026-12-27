@@ -228,6 +228,18 @@
   text-shadow:0 1px 7px #06101a;
 }
 .recognition-profile__heading strong { font-size:clamp(12px,1.2vw,17px); font-weight:500; }
+.recognition-profile__empty {
+  position:absolute;
+  top:23%;
+  left:5%;
+  right:5%;
+  bottom:14%;
+  display:grid;
+  place-items:center;
+  color:rgb(180 215 224 / 78%);
+  font-size:clamp(10px,.95vw,13px);
+  text-shadow:0 1px 7px #06101a;
+}
 .recognition-profile__fields {
   position:absolute;
   top:23%;
@@ -269,7 +281,7 @@
 .recognition-profile__field input::placeholder { color:rgb(151 191 203 / 58%); font-size:.82em; }
 .recognition-profile__field input::-webkit-inner-spin-button { opacity:.45; }
 .recognition-profile__edit-name {
-  width:clamp(28px,3vw,40px);
+  width:clamp(20px,1.8vw,25px);
   aspect-ratio:1;
   flex:none;
   display:grid;
@@ -507,7 +519,7 @@
   .recognition-profile__field--age input { width:14%; }
   .recognition-profile__field--nationality input { width:33%; }
   .recognition-profile__field--occupation input { width:40%; }
-  .recognition-profile__edit-name { width:25px; }
+  .recognition-profile__edit-name { width:19px; }
   .recognition-profile__gender-options { gap:4px; }
   .recognition-profile__gender-options button { min-width:38px; padding:0 5px; font-size:14px; }
   .recognition-profile__submit { width:29%; height:9%; font-size:9px; }

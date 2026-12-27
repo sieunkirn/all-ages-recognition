@@ -158,71 +158,76 @@ export default function RecognitionFlow({ onRestart }: { onRestart: () => void }
                 <div className="recognition-profile__heading">
                   <strong>인물 프로필</strong>
                 </div>
-                <div className="recognition-profile__fields">
-                  {([
-                    ['name', '이름'],
-                    ['age', '나이'],
-                    ['gender', '성별'],
-                    ['nationality', '국적'],
-                    ['occupation', '직업'],
-                  ] as const).map(([field, label]) => field === 'gender' ? (
-                    <div className="recognition-profile__field recognition-profile__field--gender" key={field} role="group" aria-label="성별 선택">
-                      <span>{label}</span>
-                      <div className="recognition-profile__gender-options">
-                        <button
-                          className={profile.gender === '남성' ? 'is-selected' : ''}
-                          type="button"
-                          aria-label="남성"
-                          aria-pressed={profile.gender === '남성'}
-                          disabled={!photo || scanning}
-                          onClick={() => updateProfile('gender', '남성')}
-                        >男</button>
-                        <button
-                          className={profile.gender === '여성' ? 'is-selected' : ''}
-                          type="button"
-                          aria-label="여성"
-                          aria-pressed={profile.gender === '여성'}
-                          disabled={!photo || scanning}
-                          onClick={() => updateProfile('gender', '여성')}
-                        >女</button>
-                      </div>
+                {photo ? (
+                  <>
+                    <div className="recognition-profile__fields">
+                      {([
+                        ['name', '이름'],
+                        ['age', '나이'],
+                        ['gender', '성별'],
+                        ['nationality', '국적'],
+                        ['occupation', '직업'],
+                      ] as const).map(([field, label]) => field === 'gender' ? (
+                        <div className="recognition-profile__field recognition-profile__field--gender" key={field} role="group" aria-label="성별 선택">
+                          <span>{label}</span>
+                          <div className="recognition-profile__gender-options">
+                            <button
+                              className={profile.gender === '남성' ? 'is-selected' : ''}
+                              type="button"
+                              aria-label="남성"
+                              aria-pressed={profile.gender === '남성'}
+                              disabled={scanning}
+                              onClick={() => updateProfile('gender', '남성')}
+                            >男</button>
+                            <button
+                              className={profile.gender === '여성' ? 'is-selected' : ''}
+                              type="button"
+                              aria-label="여성"
+                              aria-pressed={profile.gender === '여성'}
+                              disabled={scanning}
+                              onClick={() => updateProfile('gender', '여성')}
+                            >女</button>
+                          </div>
+                        </div>
+                      ) : (
+                        <label className={`recognition-profile__field recognition-profile__field--${field}`} key={field}>
+                          <span>{label}</span>
+                          <input
+                            ref={(element) => {
+                              if (element) profileInputRefs.current[field] = element
+                              else delete profileInputRefs.current[field]
+                            }}
+                            type={field === 'age' ? 'number' : 'text'}
+                            value={profile[field]}
+                            min={field === 'age' ? 1 : undefined}
+                            max={field === 'age' ? 120 : undefined}
+                            disabled={scanning}
+                            onChange={(event) => updateProfile(field, event.currentTarget.value)}
+                            aria-label={label}
+                          />
+                          <button
+                            className="recognition-profile__edit-name"
+                            type="button"
+                            aria-label={`${label} 수정`}
+                            disabled={scanning}
+                            onMouseDown={(event) => event.preventDefault()}
+                            onClick={() => profileInputRefs.current[field]?.focus()}
+                          ><Pencil aria-hidden="true" /></button>
+                        </label>
+                      ))}
                     </div>
-                  ) : (
-                    <label className={`recognition-profile__field recognition-profile__field--${field}`} key={field}>
-                      <span>{label}</span>
-                      <input
-                        ref={(element) => {
-                          if (element) profileInputRefs.current[field] = element
-                          else delete profileInputRefs.current[field]
-                        }}
-                        type={field === 'age' ? 'number' : 'text'}
-                        value={profile[field]}
-                        min={field === 'age' ? 1 : undefined}
-                        max={field === 'age' ? 120 : undefined}
-                        placeholder={photo ? '입력하세요' : '사진을 등록해 주세요'}
-                        disabled={!photo || scanning}
-                        onChange={(event) => updateProfile(field, event.currentTarget.value)}
-                        aria-label={label}
-                      />
-                      <button
-                        className="recognition-profile__edit-name"
-                        type="button"
-                        aria-label={`${label} 수정`}
-                        disabled={!photo || scanning}
-                        onMouseDown={(event) => event.preventDefault()}
-                        onClick={() => profileInputRefs.current[field]?.focus()}
-                      ><Pencil aria-hidden="true" /></button>
-                    </label>
-                  ))}
-                </div>
-                <button
-                  className="recognition-profile__submit"
-                  type="button"
-                  disabled={!profileComplete || scanning}
-                  onClick={startRecognition}
-                >
-                  {scanning ? '사진 확인 중' : '생장인식 시작'}
-                </button>
+                    <button
+                      className="recognition-profile__submit"
+                      type="button"
+                      disabled={!profileComplete || scanning}
+                      onClick={startRecognition}
+                    >
+                      {scanning ? '사진 확인 중' : '생장인식 시작'}
+                    </button>
+                  </>
+                ) : (
+                  <div className="recognition-profile__empty">사진을 등록하면 프로필이 표시됩니다</div>
+                )}
               </div>
             </div>
           </div>
